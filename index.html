@@ -19,6 +19,12 @@ pre{white-space:pre-wrap;font:16px/1.6 Consolas,monospace;background:#f0ece2;bor
 button{font:700 18px system-ui;background:#2ec85a;border:4px solid #111;border-radius:14px;padding:12px 22px;margin-top:12px;cursor:pointer}
 ol{padding-left:24px}li{margin:8px 0}
 footer{font-size:15px;color:#555;margin-top:40px}
+.anotate{background:#eafbe9}
+.anotate label{display:block;font-weight:700;margin:14px 0 4px}
+.anotate input,.anotate textarea{width:100%;font:17px system-ui,sans-serif;border:3px solid #111;border-radius:12px;padding:12px;background:#fff}
+.anotate textarea{min-height:80px;resize:vertical}
+.anotate small{display:block;color:#555;font-size:14px;margin-top:10px}
+.gracias{font-family:Calle,cursive;font-size:30px;color:#1ea850;text-align:center;line-height:1.2}
 </style>
 </head>
 <body>
@@ -55,8 +61,27 @@ Antes de escribirlo, hazme preguntas.</pre>
     <p>Claude Code necesita un plan de pago o créditos: revisa el precio actual. No le des a ninguna IA tus claves ni datos del banco. La IA se equivoca, así que comprueba lo importante.</p>
   </div>
 
-  <h2>Kit "Mi primer bot"</h2>
-  <div class="caja"><p>Llega más adelante en la serie.</p></div>
+  <h2>Kit "Mi primer bot": <span class="v">muy pronto</span></h2>
+  <div class="caja">
+    <p>Plantillas de pedidos, guías paso a paso y bots fáciles listos para usar, como el que avisa cuando baja un precio.</p>
+  </div>
+
+  <h2 id="anotate"><span class="v">Anótate</span> y te avisamos primero</h2>
+  <form class="caja anotate" id="form-anotate">
+    <label for="a-nombre">¿Cómo te llamas?</label>
+    <input id="a-nombre" name="entry.412892314" autocomplete="given-name" maxlength="60">
+    <label for="a-correo">Tu correo *</label>
+    <input id="a-correo" name="emailAddress" type="email" required autocomplete="email" maxlength="120">
+    <label for="a-idea">¿Qué bot te gustaría que Lucho construya? (opcional)</label>
+    <textarea id="a-idea" name="entry.1780263035" maxlength="500"></textarea>
+    <button type="submit" id="a-boton">¡Anótame!</button>
+    <small>Solo usamos tu correo para avisarte del kit y de los videos nuevos de Luchito IA. Puedes pedir que te borremos cuando quieras, respondiendo cualquier correo nuestro.</small>
+  </form>
+
+  <h2>Lo que <span class="v">viene</span></h2>
+  <div class="caja">
+    <p>Próximo episodio: el bot que te avisa cuando baja el precio de lo que quieres comprar. Después: la página de estadísticas del bot de pronósticos, con cada jugada, la buena y la mala (simulación).</p>
+  </div>
 
   <footer>Nada de esta página es consejo para apostar ni promesa de ganancias.</footer>
 </main>
@@ -67,6 +92,18 @@ document.getElementById('copiar').addEventListener('click', async function () {
   catch (e) {
     const rango = document.createRange(); rango.selectNodeContents(document.getElementById('pedido'));
     getSelection().removeAllRanges(); getSelection().addRange(rango); this.textContent = 'Seleccionado: usa Ctrl+C';
+  }
+});
+document.getElementById('form-anotate').addEventListener('submit', async function (ev) {
+  ev.preventDefault();
+  const f = this, boton = document.getElementById('a-boton');
+  boton.disabled = true; boton.textContent = 'Enviando...';
+  try {
+    await fetch('https://docs.google.com/forms/d/e/1FAIpQLSe3InsgBqppNBRbWQWfClWpLW-dtj4y-WfTtvJOtesC9_TMTg/formResponse',
+                {method: 'POST', mode: 'no-cors', body: new FormData(f)});
+    f.innerHTML = '<p class="gracias">¡Listo, ya estás en la lista!</p><p style="text-align:center">Te avisamos primero cuando salga el kit. Mientras, activa la campana 🔔 en el canal.</p>';
+  } catch (e) {
+    boton.disabled = false; boton.textContent = 'No se pudo enviar. Intenta otra vez';
   }
 });
 </script>
